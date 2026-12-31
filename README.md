@@ -25,4 +25,5 @@
 | `apple-touch-icon.png` | אייקון למסך הבית באייפון |
 | `icon-192.png`, `icon-512.png` | אייקונים לאנדרואיד ולדפדפנים |
 | `sourdough/`, `ciabatta/`, `sufganiyot/`, `sfenj/`, `focaccia/` | אפליקציות נפרדות, כל אחת עם כתובת, שם ואייקון משלה |
+| `asado/`, `bechamel/`, `bolognese/`, `cannelloni/`, `carpaccio/`, `ceviche/`, `cholent/`, `eggplant/`, `falafel/`, `fattoush/`, `freekeh/`, `gnocchi/`, `hamin/`, `hummus/`, `kneidlach/`, `krupnik/`, `lambballs/`, `leekpatties/`, `lemonchicken/`, `palamida/`, `peanutchicken/`, `ptitim/`, `ramen/`, `rigatoni/`, `risotto/`, `sardines/`, `sashimi/`, `shpondra/`, `springpasta/`, `tataki/` | אפליקציה נפרדת לכל מתכון שבאוסף |
 | `.nojekyll` | אומר ל־GitHub Pages להגיש את הקבצים כמו שהם |
