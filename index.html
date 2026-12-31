@@ -394,6 +394,9 @@ h1{margin:0;font-family:Heebo,"Arial Hebrew",Arial,sans-serif;font-weight:800;fo
 .total-num{padding:4px 0}
 .total-unit{font-size:14px;color:var(--grey)}
 .total-lbl{margin-top:6px;font-size:13px;line-height:1.4;color:var(--grey)}
+.total.each{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;margin-top:18px;padding-top:12px;border:0;border-top:1px solid var(--line)}
+.each .total-lbl{margin:0;font-size:16px;color:var(--ink)}
+.each small{display:block;font-size:13px;color:var(--grey)}
 .pm{flex:none;width:48px;height:48px;border-radius:12px;background:var(--btn);font-size:26px;line-height:1}
 .pm:active{background:var(--line)}
 
@@ -474,6 +477,7 @@ li.done .num{background:var(--accent);color:var(--card)}
   .total.count{order:-1;grid-column:1/-1;flex-direction:row;align-items:center;border:0;border-bottom:1px solid var(--line);padding-block:10px}
   .count .total-lbl{order:-1;margin:0;font-size:16px;color:var(--ink)}
   .count .total-unit{display:none}
+  .total.each{margin:0;padding-block:10px}
   .total-input{font-size:26px}
   .total-num{font-size:22px;padding-top:7px}
   .panel,.notes{padding-inline:16px}
@@ -502,6 +506,7 @@ li.done .num{background:var(--accent);color:var(--card)}
   .tags{background:none;padding:0}
   .totals{grid-template-columns:repeat(3,1fr);margin:12px 0;padding:10px 0;border:1px solid var(--line)}
   .total,.total.count{order:0;grid-column:auto;flex-direction:column;align-items:flex-start;border-bottom:0;padding:0 16px}
+  .total.each{grid-column:1/-1;flex-direction:row;align-items:center;margin-top:8px;padding-top:6px}
   .total-input,.total-num{font-size:16pt;box-shadow:none;padding:0}
   .cols{display:grid;grid-template-columns:42% 1fr;gap:20px;align-items:start}
   .panel,.notes{padding:0;border-radius:0;margin:0 0 10px}
@@ -560,6 +565,10 @@ li.done .num{background:var(--accent);color:var(--card)}
     <div class="total">
       <div class="total-num" id="flourNum"></div>
       <div class="total-lbl" id="flourLbl"></div>
+    </div>
+    <div class="total each" id="eachBox">
+      <div class="total-lbl"><span id="eachLbl"></span><small id="eachNote"></small></div>
+      <div class="total-num" id="eachNum"></div>
     </div>
   </div>
 
@@ -1105,6 +1114,12 @@ function render(){
   set("countTop",String(loaves()));
   set("unitTop",String(unitW));
   document.getElementById("flourNum").textContent=WU(flourG());
+  document.getElementById("eachBox").hidden=shape==="rolls";
+  document.getElementById("eachNum").textContent=WU(actualG()/strands);
+  document.getElementById("eachLbl").textContent=en?"Weight per strand":"משקל כל רצועה";
+  document.getElementById("eachNote").textContent=en
+    ? strands+" strands per loaf"+(one?"":" · "+loaves()*strands+" in all")
+    : strands+" רצועות בכל חלה"+(one?"":" · "+loaves()*strands+" בסך הכול");
   var diff = en ? Math.abs(actualG()/OZ-unitW)>0.1 : Math.abs(actualG()-unitW)>2;
   document.getElementById("unitTopLbl").textContent = en
     ? "Weight per "+u1+(diff?" — actually "+fmtOz(actualG())+" oz":"")
