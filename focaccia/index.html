@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="פוקצ'ה">
+<title>פוקצ'ה מחמצת · Sourdough Focaccia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Heebo:wght@800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#F6F4EF">
+<style>
+:root{
+  box-sizing:border-box;color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F6F4EF;--card:#FFFFFF;--ink:#141413;--grey:#6B6A64;--line:#E9E6DE;
+  --track:#ECE8DF;--btn:#ECE8DF;--thumb:#FFFFFF;--thumb-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);
+  --box:#A9A59A;--accent:#B4620A;--tint:#FBF5EC;--shadow:0 1px 2px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#14120F;--card:#1D1A16;--ink:#F3EFE7;--grey:#A39B8F;--line:#2B2620;
+  --track:#211D18;--btn:#2B2620;--thumb:#3A332A;--thumb-shadow:0 1px 3px rgba(0,0,0,.4);
+  --box:#6E6557;--accent:#E5A03D;--tint:#262018;--shadow:none}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#14120F;--card:#1D1A16;--ink:#F3EFE7;--grey:#A39B8F;--line:#2B2620;
+  --track:#211D18;--btn:#2B2620;--thumb:#3A332A;--thumb-shadow:0 1px 3px rgba(0,0,0,.4);
+  --box:#6E6557;--accent:#E5A03D;--tint:#262018;--shadow:none}
+
+/* ---------- base ---------- */
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,Heebo,"Arial Hebrew",system-ui,sans-serif;
+  font-size:16px;line-height:1.5;padding:18px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));
+  -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto}
+button,input{font-family:inherit;color:inherit}
+button{border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.name{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{flex:none;width:38px;height:24px;color:var(--accent)}
+h1{margin:0;font-family:Heebo,"Arial Hebrew",Arial,sans-serif;font-weight:800;font-size:40px;letter-spacing:-.02em;line-height:1}
+.en h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:36px;letter-spacing:-.02em}
+.tops{display:flex;align-items:center;gap:6px}
+.icon{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--track)}
+.icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icon[aria-pressed="true"]{background:var(--thumb);box-shadow:var(--thumb-shadow);color:var(--accent)}
+.tags{display:inline-block;margin:12px 0 0;padding:4px 11px;border-radius:8px;background:var(--track);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.sub{margin:10px 0 18px;color:var(--grey);font-size:15px;max-width:60ch;text-wrap:pretty}
+
+/* ---------- segmented controls (language, dough, shape) ---------- */
+.lang,.seg{background:var(--track);border-radius:10px;padding:2px}
+.lang{flex:none;display:flex}
+.lang button{min-width:40px;min-height:36px;font-size:14px}
+.lang button,.seg button{background:none;border-radius:8px;transition:background .15s,box-shadow .15s}
+.lang [data-on="1"],.seg [data-on="1"]{background:var(--thumb);box-shadow:var(--thumb-shadow);font-weight:500}
+.controls{display:grid;gap:10px}
+.seg-row{display:flex;align-items:center;gap:10px;min-width:0}
+.seg-lbl{flex:none;width:58px;font-size:14px;color:var(--grey)}
+.seg{flex:1;min-width:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px}
+.seg button{min-height:40px;padding:6px 4px;font-size:14px;line-height:1.25}
+.seg [data-on="1"]{color:var(--accent)}
+
+/* ---------- totals ---------- */
+.totals{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 16px;padding:18px 0;background:var(--card);border-radius:14px;box-shadow:var(--shadow)}
+.total{display:flex;flex-direction:column;justify-content:space-between;padding:0 20px;min-width:0}
+.total+.total{border-inline-start:1px solid var(--line)}
+.total-edit,.stepper{display:flex;align-items:center;gap:8px}
+.total-input,.total-num{font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.total-input{box-sizing:content-box;flex:0 0 auto;min-width:0;padding:4px 2px 5px;border:0;border-radius:0;background:none;color:var(--accent);
+  direction:ltr;text-align:center;box-shadow:inset 0 -1.5px 0 var(--line)}
+.total-input:hover{box-shadow:inset 0 -1.5px 0 var(--box)}
+.total-input:focus{outline:none;box-shadow:inset 0 -2px 0 var(--accent)}
+.total-num{padding:4px 0}
+.total-unit{font-size:14px;color:var(--grey)}
+.total-lbl{margin-top:6px;font-size:13px;line-height:1.4;color:var(--grey)}
+.pm{flex:none;width:48px;height:48px;border-radius:12px;background:var(--btn);font-size:26px;line-height:1}
+.pm:active{background:var(--line)}
+
+/* ---------- cards ---------- */
+.panel,.notes{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:0 20px 8px}
+.panel{margin-bottom:16px}
+h2,h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.head{display:flex;align-items:center;gap:10px;min-height:60px;position:relative;background:var(--card);border-bottom:2px solid var(--line)}
+.bar{position:absolute;inset-inline-start:0;bottom:-2px;height:2px;width:0;background:var(--accent);transition:width .25s}
+.count-of{font-size:14px;color:var(--grey);font-variant-numeric:tabular-nums;direction:ltr}
+.small{min-height:36px;padding:6px 10px;border-radius:8px;background:var(--btn);font-size:13px}
+.small[aria-pressed="true"]{background:var(--thumb);box-shadow:var(--thumb-shadow);color:var(--accent);font-weight:500}
+.clear{background:none;color:var(--grey);text-decoration:underline;text-underline-offset:3px;padding-inline:4px}
+.push{margin-inline-start:auto}
+
+/* ---------- ingredients ---------- */
+.row{display:flex;align-items:center;gap:10px;min-height:54px;padding:7px 0;border-bottom:1px solid var(--line);transition:opacity .2s}
+#rows .row:last-child,#washRows .row:last-child{border-bottom:0}
+.label{flex:1;min-width:0;line-height:1.35}
+.label small{display:block;margin-top:2px;font-size:13px;color:var(--grey)}
+.tick{display:flex;align-items:center;gap:12px;align-self:stretch;cursor:pointer}
+.tick input{appearance:none;-webkit-appearance:none;flex:none;display:grid;place-items:center;width:22px;height:22px;margin:0;border:1.5px solid var(--box);border-radius:6px;cursor:pointer}
+.tick input::after{content:"";width:10px;height:5px;margin-top:-3px;border:solid var(--card);border-width:0 0 2px 2px;transform:rotate(-45deg);opacity:0}
+.tick input:checked{background:var(--accent);border-color:var(--accent)}
+.tick input:checked::after{opacity:1}
+.row.done{opacity:.5}
+.row.done .nm{text-decoration:line-through;text-decoration-thickness:1px}
+.inp{flex:none;width:72px;padding:7px 4px;border:0;border-radius:8px;background:var(--bg);font-size:17px;font-weight:500;text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
+.inp:focus{outline:2px solid var(--accent);outline-offset:0}
+span.inp{background:none}
+span.inp.words{font-size:14px;padding-inline:0}
+.unit{flex:none;width:50px;font-size:13px;color:var(--grey)}
+.pct{display:none;flex:none;width:46px;font-size:13px;color:var(--accent);text-align:center;direction:ltr;font-variant-numeric:tabular-nums}
+.showpct .pct{display:block}
+.row.sum{margin-inline:-10px;padding-inline:10px;border:0;border-radius:10px;background:var(--bg);font-weight:500}
+.sum .label{padding-inline-start:34px}
+.sum small{font-weight:400}
+.sum .inp{background:var(--card)}
+.sub-head{padding:20px 0 8px;border-bottom:1px solid var(--line);font-size:14px;font-weight:500;color:var(--grey)}
+.copy{width:100%;min-height:44px;margin:8px 0 12px;border-radius:10px;background:var(--btn);font-size:14px}
+
+/* ---------- method ---------- */
+.steps{list-style:none;margin:0;padding:0}
+.steps li{position:relative;margin-inline:-10px;padding:14px 10px;padding-inline-start:56px;line-height:1.6;cursor:pointer}
+.steps li+li::before{content:"";position:absolute;top:0;inset-inline:10px;height:1px;background:var(--line)}
+.steps b,.notes b{font-weight:600;color:var(--ink)}
+.num{position:absolute;inset-inline-start:10px;top:11px;width:30px;height:30px;border-radius:50%;background:var(--btn);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.num::after{content:"";position:absolute;inset:-7px}
+.next{background:var(--tint);border-radius:10px}
+.next .num{background:var(--card);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+li.done .txt{opacity:.5;text-decoration:line-through;text-decoration-thickness:1px}
+li.done .num{background:var(--accent);color:var(--card)}
+.tm{font:inherit;line-height:1.3;background:none;color:var(--accent);padding:5px 0;margin:-5px 0;text-decoration:underline dotted 1.5px;text-underline-offset:4px;white-space:nowrap}
+.tm.on{text-decoration-style:solid}
+.notes{padding-block:18px}
+.notes h3{margin-bottom:8px}
+.notes p{margin:0 0 12px;max-width:68ch;font-size:15px;line-height:1.6;color:var(--grey)}
+.notes p:last-child{margin-bottom:0}
+.foot{margin-top:24px;font-size:13px;line-height:1.6;color:var(--grey)}
+
+/* ---------- timers and short messages ---------- */
+.timers{display:grid;gap:8px;justify-items:center;width:100%}
+.dock{position:fixed;z-index:5;inset-inline:0;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);display:grid;gap:8px;justify-items:center;padding:0 12px;pointer-events:none}
+.timer,.toast{pointer-events:auto;background:var(--ink);color:var(--bg);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.22)}
+.timer{display:flex;align-items:center;gap:8px;width:min(100%,400px);padding:6px 6px;padding-inline-start:16px}
+.timer .what{flex:1;min-width:0;font-size:14px;line-height:1.3}
+.timer .left{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;direction:ltr}
+.timer button{min-width:44px;min-height:44px;padding:0 10px;border-radius:10px;background:none;color:inherit;font-size:14px}
+.timer.over{background:var(--accent);color:var(--card)}
+.toast{padding:10px 16px;font-size:14px}
+.timing{padding-bottom:calc(var(--dock,0px) + 40px)}
+
+@media (max-width:620px){
+  .top{gap:8px}.name{gap:8px}.mark{width:30px;height:19px}
+  .en h1{font-size:30px}
+  .seg:has(>:nth-child(4)){grid-auto-flow:row;grid-template-columns:1fr 1fr}
+  .seg.nums{grid-auto-flow:column;grid-template-columns:none}
+  .totals{grid-template-columns:1fr 1fr;padding:0}
+  .total{padding:12px 16px 14px}
+  .total.count{order:-1;grid-column:1/-1;flex-direction:row;align-items:center;border:0;border-bottom:1px solid var(--line);padding-block:10px}
+  .count .total-lbl{order:-1;margin:0;font-size:16px;color:var(--ink)}
+  .count .total-unit{display:none}
+  .total-input{font-size:26px}
+  .total-num{font-size:22px;padding-top:7px}
+  .panel,.notes{padding-inline:16px}
+  .row{gap:8px}.tick{gap:10px}.sum .label{padding-inline-start:32px}
+}
+@media (max-width:350px){
+  h1{font-size:34px}
+  .en .mark,.pctbtn .long{display:none}
+  .en h1{font-size:26px}
+  .panel,.total{padding-inline:12px}.head{gap:8px}.total-edit{gap:5px}
+  .row{gap:6px}.inp{width:60px}.unit{width:36px;font-size:12px}.pct{width:38px;font-size:12px}
+}
+@media (min-width:351px){.pctbtn .short{display:none}}
+@media (min-width:900px){
+  .controls{grid-template-columns:1fr 1fr;gap:12px 32px}
+  .controls>:last-child:nth-child(odd):not(:first-child){grid-column:1/-1}
+  .cols{display:grid;grid-template-columns:420px minmax(0,1fr);gap:16px;align-items:start}
+  .ing{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .ing .head{position:sticky;top:0;z-index:1}
+  .ing .row{min-height:46px;padding-block:4px}
+  .ing .sub-head{padding-top:14px}
+}
+@media print{
+  :root:root:root{--bg:#fff;--card:#fff;--ink:#000;--grey:#444;--line:#ccc;--accent:#000;--box:#666;--shadow:none;color-scheme:light;padding:0}
+  body{padding:0;font-size:11pt}
+  .tops,.controls,.pm,.sub,.foot,.dock,.small,.copy,.count-of,.bar{display:none!important}
+  .tags{background:none;padding:0}
+  .totals{grid-template-columns:repeat(3,1fr);margin:12px 0;padding:10px 0;border:1px solid var(--line)}
+  .total,.total.count{order:0;grid-column:auto;flex-direction:column;align-items:flex-start;border-bottom:0;padding:0 16px}
+  .total-input,.total-num{font-size:16pt;box-shadow:none;padding:0}
+  .cols{display:grid;grid-template-columns:42% 1fr;gap:20px;align-items:start}
+  .panel,.notes{padding:0;border-radius:0;margin:0 0 10px}
+  .head{min-height:34px;border-bottom-width:1px}
+  .ing{position:static;max-height:none;overflow:visible}
+  .row{min-height:0;padding:4px 0}.inp{background:none;padding:0;font-size:11pt}
+  .row.done,li.done .txt{opacity:1;text-decoration:none}.row.done .nm{text-decoration:none}
+  .row.sum{margin:0;padding-inline:0;border-radius:0;border-block:1px solid #999}
+  .num,li.done .num,.next .num{background:none;color:#000;box-shadow:inset 0 0 0 1px #999}
+  .steps li{padding-block:7px;line-height:1.4}
+  .next{background:none}.num{top:4px}.tm{text-decoration:none;color:inherit}
+  .steps li,.row,.notes p{break-inside:avoid}
+  .notes p{font-size:9.5pt;line-height:1.4}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:620px){h1{font-size:40px}.en h1{font-size:30px}}
+@media (max-width:380px){h1{font-size:36px}.en h1{font-size:26px}}
+@media (max-width:350px){.mark{display:none}h1{font-size:34px}.en h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="name"><svg class="mark" viewBox="-1 0 60 36" aria-hidden="true"><rect x="4" y="3" width="50" height="30" rx="7" fill="currentColor"/><path d="M14 12h.01M24 12h.01M34 12h.01M44 12h.01M19 23h.01M29 23h.01M39 23h.01" fill="none" stroke="var(--bg)" stroke-width="5" stroke-linecap="round"/></svg><h1 id="h1">פוקצ'ה</h1></div>
+    <div class="tops">
+      <button class="icon" id="wakeBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="6.5" width="9" height="15" rx="2"/><path d="M11 18.5h2M12 1.5v2M5.5 3.5l1.3 1.3M18.5 3.5l-1.3 1.3"/></svg></button>
+      <button class="icon" id="themeBtn"></button>
+      <div class="lang" id="langSeg"><button data-v="he" aria-label="עברית" lang="he">עב׳</button><button data-v="en" aria-label="English" lang="en">EN</button></div>
+    </div>
+  </header>
+  <p class="tags" id="tags"></p>
+  <p class="sub" id="sub"></p>
+
+  <div class="controls" id="controls">
+  </div>
+
+  <div class="totals">
+    <div class="total">
+      <div class="total-edit">
+        <input class="total-input" id="unitTop" inputmode="decimal" aria-labelledby="unitTopLbl">
+        <span class="total-unit" id="unitTopUnit"></span>
+      </div>
+      <div class="total-lbl" id="unitTopLbl"></div>
+    </div>
+    <div class="total count">
+      <div class="stepper">
+        <button class="pm" id="minus">−</button>
+        <input class="total-input" id="countTop" inputmode="numeric" aria-labelledby="countLbl">
+        <button class="pm" id="plus">+</button>
+        <span class="total-unit" id="topUnit"></span>
+      </div>
+      <div class="total-lbl" id="countLbl"></div>
+    </div>
+    <div class="total">
+      <div class="total-num" id="flourNum"></div>
+      <div class="total-lbl" id="flourLbl"></div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <section class="panel ing" id="ing">
+      <div class="head"><h2 id="ingHead"></h2><span class="count-of" id="ingCount"></span>
+        <button class="small clear push" id="ingClear"></button><button class="small pctbtn" id="pctBtn" aria-pressed="false"></button><span class="bar" id="ingBar"></span></div>
+      <div id="rows"></div>
+      <div class="row sum">
+        <span class="label"><span id="doughLabel"></span><small id="doughNote"></small></span>
+        <span class="pct" id="p_dough"></span><input class="inp" id="doughInput" inputmode="decimal" aria-labelledby="doughLabel"><span class="unit" id="doughUnit"></span>
+      </div>
+      <div id="levainRows"></div>
+      <div id="topRows"></div>
+      <button class="copy" id="copyBtn"></button>
+    </section>
+    <div>
+      <section class="panel method">
+        <div class="head"><h2 id="methodHead"></h2><span class="count-of" id="stepCount"></span><button class="small clear push" id="stepClear"></button><span class="bar" id="stepBar"></span></div>
+        <ol class="steps" id="steps"></ol>
+      </section>
+      <section class="notes">
+        <h3 id="notesHead"></h3>
+        <div id="notesBody"></div>
+      </section>
+    </div>
+  </div>
+
+  <p class="foot" id="foot"></p>
+</div>
+<div class="dock" id="dock"><div class="toast" id="toast" role="status" hidden></div><div class="timers" id="timers"></div></div>
+
+<script>
+/* ---------- shared kitchen tools: ticks, progress, timers, copy, dark mode, screen on ----------
+   The recipe script below only does the recipe; everything the apps share lives here. */
+var Kit=(function(){
+"use strict";
+function $(id){ return document.getElementById(id); }
+var C={}, root=document.documentElement, KEY="kit", scope="";
+var T={he:{copy:"העתק מצרכים",copied:"הועתק",noCopy:"ההעתקה לא הצליחה",clear:"נקה",pct:"אחוזי אופה",dark:"מצב כהה",light:"מצב בהיר",
+    wake:"השאר מסך דולק",wakeOn:"המסך יישאר דולק",wakeOff:"המסך יכבה כרגיל",noWake:"השארת מסך דולק לא זמינה כאן",
+    less:"פחות",more:"יותר",step:"שלב ",done:function(n){ return "סימון שלב "+n+" כבוצע"; },timer:"הפעלת טיימר",stop:"סגירה",over:"הזמן עבר",plus1:"+1 דק'"},
+  en:{copy:"Copy ingredients",copied:"Copied",noCopy:"Copy didn't work",clear:"Clear",pct:"Baker's %",dark:"Dark mode",light:"Light mode",
+    wake:"Keep screen on",wakeOn:"The screen will stay on",wakeOff:"The screen can sleep again",noWake:"Keeping the screen on isn't available here",
+    less:"Fewer",more:"More",step:"Step ",done:function(n){ return "Mark step "+n+" as done"; },timer:"Start a timer",stop:"Close",over:"Time is up",plus1:"+1 min"}};
+function en(){ return C.lang()==="en"; }
+function t(){ return T[C.lang()]; }
+function read(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function write(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function each(list,f){ Array.prototype.forEach.call(list,f); }
+/* unchanged markup is left alone, so a tap that also closes an edit still lands */
+function put(el,html){ if(el._h!==html){ el._h=html; el.innerHTML=html; } }
+/* ranges, mixed fractions and sizes keep their order inside Hebrew text: 32–36, 1½, 23×33 */
+function ltr(s){ return en()?s:s.replace(/(<[^>]*>)|(\u2066[^\u2069]*\u2069)|(\d+(?:\.\d+)?(?:[½¼¾⅓⅔⅛⅜⅝⅞](?:[–-]\d+(?:\.\d+)?[½¼¾⅓⅔⅛⅜⅝⅞]?)?|[–×-]\d+(?:\.\d+)?[½¼¾⅓⅔⅛⅜⅝⅞]?)[°%]?)/g,function(m,tag,iso,r){
+  return r?"\u2066"+r+"\u2069":m; }); }
+function ltrPage(){ if(en()) return; var w=document.createTreeWalker(document.querySelector(".wrap"),NodeFilter.SHOW_TEXT), n, v;
+  while((n=w.nextNode())){ v=ltr(n.nodeValue); if(v!==n.nodeValue&&!n.parentNode.closest(".lang")) n.nodeValue=v; } }
+
+/* ---------- ticks (kept for half a day on this device) ---------- */
+var ticks={};
+function saveTicks(){ write(KEY+"_ticks",{at:Date.now(),v:ticks}); }
+function clear(p){ p=scope+(p||""); for(var k in ticks) if(k.indexOf(p)===0) delete ticks[k]; saveTicks(); }
+function tick(id,name,small){
+  return '<label class="label tick"><input type="checkbox" data-t="'+id+'"><span><span class="nm">'+name+'</span>'+(small||"")+'</span></label>'; }
+function toggle(id){ id=scope+id; if(ticks[id]) delete ticks[id]; else ticks[id]=1; saveTicks(); paintTicks(); }
+function progress(name,n,all){ var c=$(name+"Count"); if(!c) return; c.textContent=n+"/"+all;
+  $(name+"Bar").style.width=(all?n/all*100:0)+"%"; $(name+"Clear").style.visibility=n?"visible":"hidden"; }
+function lis(){ return $("steps")?$("steps").querySelectorAll("li"):[]; }
+function indexOf(li){ return Array.prototype.indexOf.call(lis(),li); }
+function paintTicks(){
+  if(!$("ing")) return;
+  var a=0,b=0,n=0,found=false;
+  each($("ing").querySelectorAll("[data-t]"),function(c){ var on=!!ticks[scope+c.getAttribute("data-t")];
+    c.checked=on; c.closest(".row").classList.toggle("done",on); b++; if(on) a++; });
+  each(lis(),function(li,i){ var on=!!ticks[scope+"s"+i], num=li.querySelector(".num");
+    li.classList.toggle("done",on); li.classList.toggle("next",!on&&!found); if(on) n++; else found=true;
+    num.textContent=on?"✓":i+1; num.setAttribute("aria-pressed",on); num.setAttribute("aria-label",t().done(i+1)); });
+  progress("ing",a,b); progress("step",n,lis().length);
+}
+
+/* ---------- steps, with a timer on every time ---------- */
+var HALF="½", FR={"½":.5,"¼":.25,"¾":.75,"⅓":1/3,"⅔":2/3};
+function val(s){ var v=0; s=s.replace(/[½¼¾⅓⅔]/g,function(c){ v+=FR[c]; return ""; }); return v+(parseFloat(s)||0); }
+var N="\\d+(?:\\.\\d+)?[½¼¾⅓⅔]?|[½¼¾]", SEP="\\s?(?:[–-]|to)\\s?";
+var TIMES=new RegExp("שעתיים וחצי|שעתיים|שעה וחצי עד שעתיים|שעה עד שעתיים|שעה עד שעה וחצי|שעה וחצי|חצי שעה|רבע שעה|שעה(?![א-ת])|עשר דקות|"+
+  "\\u2066?("+N+")(?:"+SEP+"("+N+"))?\\u2069? (?:more )?(שניות|דקות|דק'|שעות|seconds?|minutes?|hours?)|half an hour|an hour","g");
+var FIX={"שעתיים וחצי":[150],"שעתיים":[120],"שעה וחצי עד שעתיים":[90,120],"שעה עד שעתיים":[60,120],"שעה עד שעה וחצי":[60,90],"שעה וחצי":[90],
+  "חצי שעה":[30],"רבע שעה":[15],"שעה":[60],"עשר דקות":[10],"half an hour":[30],"an hour":[60]};
+function withTimers(s){
+  s=ltr(s);
+  return s.replace(TIMES,function(m,a,b,u,at){
+    var min,max,before=s.slice(Math.max(0,at-24),at),after=s.slice(at+m.length);
+    if(FIX[m]){ min=FIX[m][0]; max=FIX[m][1]||min; }
+    else { var k=/^(שע|h)/.test(u)?60:/^(שנ|s)/.test(u)?1/60:1; min=val(a)*k; max=b?val(b)*k:min; }
+    /* not a wait of its own: "3 hours ahead", "after an hour", or longer than anyone times */
+    if(!min||min>360||/^(<\/b>)?,? (ahead|before frying|לפני(?! ש)|מראש)/.test(after)||/(אחרי |בשעה |[Aa]fter (the first |about )?)$/.test(before)) return m;
+    return '<button class="tm" data-min="'+min+'" data-max="'+max+'" title="'+t().timer+'">'+m+'</button>'; });
+}
+function stepsHtml(arr,from){ return arr.map(function(s){ return '<li><button class="num"></button><span class="txt">'+withTimers(s)+'</span></li>'; }).join(""); }
+
+/* The end time is stored, so a timer stays right after a reload or a locked screen. */
+var timers=[], beat=null, audio=null;
+function saveTimers(){ write(KEY+"_timers",timers); }
+function num(x){ return String(Math.floor(x)||"")+(x%1?HALF:""); }
+function span(a,b){
+  var e=en(), r=function(f){ var x=f(a), y=f(b); return a===b?x:x+"–"+y; };
+  if(a<2&&a%1) return Math.round(a*60)+(b>a?"–"+Math.round(b*60):"")+(e?" sec":" שנ'");
+  if(a<60||b%30||a%30) return ltr(r(String))+(e?" min":" דק'");
+  if(e) return a===30&&b===30?"30 min":r(function(x){ return num(x/60); })+(b===60?" hour":" hours");
+  var w={30:"חצי שעה",60:"שעה",90:"שעה וחצי",120:"שעתיים",150:"שעתיים וחצי"};
+  return a===b?(w[a]||num(a/60)+" שעות"):b<=150&&w[a]&&w[b]?w[a]+" עד "+w[b]:ltr(r(function(x){ return num(x/60).replace(HALF,".5"); }))+" שעות"; }
+function timerId(b){ var li=b.closest("li"); return scope+(indexOf(li)+1)+"-"+Array.prototype.indexOf.call(li.querySelectorAll(".tm"),b)+"-"+b.getAttribute("data-min"); }
+function startTimer(b){
+  try{ audio=audio||new (window.AudioContext||window.webkitAudioContext)(); audio.resume(); }catch(e){}
+  var id=timerId(b), min=+b.getAttribute("data-min"), old=timers.filter(function(x){ return x.id===id; })[0];
+  if(!old) timers.push({id:id,step:indexOf(b.closest("li"))+1,min:min,max:+b.getAttribute("data-max"),end:Date.now()+min*6e4,name:C.timerName?C.timerName():null});
+  else if(old.end<=Date.now()){ old.end=Date.now()+min*6e4; old.rang=false; }   /* finished: the same tap starts it again */
+  saveTimers(); paintTimers(true); }
+function ring(){
+  if(navigator.vibrate) try{ navigator.vibrate([300,150,300,150,300]); }catch(e){}
+  if(!audio) return;
+  try{ audio.resume(); for(var i=0;i<6;i++){ var o=audio.createOscillator(), g=audio.createGain(), at=audio.currentTime+i*.35;
+    o.frequency.value=i%2?880:660; g.gain.setValueAtTime(.0001,at); g.gain.exponentialRampToValueAtTime(.35,at+.02); g.gain.exponentialRampToValueAtTime(.0001,at+.3);
+    o.connect(g); g.connect(audio.destination); o.start(at); o.stop(at+.32); } }catch(e){} }
+function clock(ms){ var s=Math.max(0,Math.ceil(ms/1000)), h=Math.floor(s/3600), m=Math.floor(s%3600/60), p=function(x){ return (x<10?"0":"")+x; };
+  return (h?h+":"+p(m):m)+":"+p(s%60); }
+function label(x){ return (x.name?x.name[en()?1:0]+" · ":"")+t().step+x.step; }
+function paintTimers(rebuild){
+  var box=$("timers"), now=Date.now();
+  if(rebuild){
+    var sig=C.lang()+timers.map(function(x){ return x.id; }).join();
+    if(box._s!==sig){ box._s=sig; box.innerHTML="";
+      timers.forEach(function(x){ var d=document.createElement("div"); d.className="timer";
+        d.innerHTML='<span class="what"></span><span class="left" role="timer"></span><button class="add"></button><button class="end">✕</button>';
+        d.querySelector(".add").textContent=t().plus1; d.querySelector(".end").setAttribute("aria-label",t().stop);
+        d.querySelector(".add").onclick=function(){ x.end=Math.max(x.end,Date.now())+6e4; x.rang=false; saveTimers(); paintTimers(); };
+        d.querySelector(".end").onclick=function(){ timers.splice(timers.indexOf(x),1); saveTimers(); paintTimers(true); };
+        box.appendChild(d); }); }
+    each(document.querySelectorAll(".tm"),function(b){ var id=timerId(b); b.classList.toggle("on",timers.some(function(x){ return x.id===id; })); }); }
+  timers.forEach(function(x,i){ var d=box.children[i], over=x.end<=now;
+    d.classList.toggle("over",over);
+    d.querySelector(".what").textContent=label(x)+" · "+(over?t().over:span(x.min,x.max));
+    d.querySelector(".left").textContent=clock(x.end-now);
+    if(over&&!x.rang){ x.rang=true; saveTimers(); ring(); toast(label(x)+": "+t().over); } });
+  document.body.classList.toggle("timing",timers.length>0);
+  document.body.style.setProperty("--dock",box.offsetHeight+"px");
+  if(timers.length&&!beat) beat=setInterval(paintTimers,500,false);
+  if(!timers.length&&beat){ clearInterval(beat); beat=null; }
+}
+var toastT;
+function toast(s){ var e=$("toast"); e.textContent=s; e.hidden=false; clearTimeout(toastT); toastT=setTimeout(function(){ e.hidden=true; },2600); }
+
+/* ---------- dark mode ---------- */
+var mq=matchMedia("(prefers-color-scheme:dark)");
+var SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+function isDark(){ var a=root.getAttribute("data-theme"); return a?a==="dark":mq.matches; }
+function setTheme(v){ root.setAttribute("data-theme",v); try{ localStorage.setItem(KEY+"_theme",v); }catch(e){} }
+function paintTheme(){ var d=isDark(), b=$("themeBtn");
+  if(b){ put(b,d?SUN:MOON); b.setAttribute("aria-label",d?t().light:t().dark); }
+  each(document.querySelectorAll('meta[name="theme-color"]'),function(m){ m.content=d?"#14120F":"#F6F4EF"; }); }
+
+/* ---------- screen on ---------- */
+var want=false, lock=null;
+function askWake(){ return navigator.wakeLock.request("screen").then(function(w){ lock=w; }); }
+function setWake(on){ want=on; if($("wakeBtn")) $("wakeBtn").setAttribute("aria-pressed",on); }
+function toggleWake(){
+  if(want){ setWake(false); if(lock) lock.release(); lock=null; toast(t().wakeOff); return; }
+  askWake().then(function(){ setWake(true); toast(t().wakeOn); },function(){ toast(t().noWake); }); }
+document.addEventListener("visibilitychange",function(){ if(document.visibilityState!=="visible") return;
+  if(want) askWake().catch(function(){ setWake(false); });
+  if(timers.length) paintTimers(); });
+
+/* ---------- copy: reads the ingredients card as it stands ---------- */
+function text(e){ return e?(e.value!==undefined?e.value:e.textContent).trim():""; }
+function listText(){
+  var out=[C.title()]; if($("tags")) out.push(text($("tags")));
+  out.push("");
+  each($("ing").querySelectorAll(".sub-head,.row"),function(r){
+    if(r.classList.contains("sub-head")){ out.push("",text(r)+":"); return; }
+    var n=text(r.querySelector(".nm")||r.querySelector(".label > span")), v=text(r.querySelector(".inp")), u=text(r.querySelector(".unit")), p=showPct?text(r.querySelector(".pct")):"";
+    var line=n+(v&&v!=="—"?": "+v+(u?" "+u:""):"")+(p?" ("+p+")":"");
+    if(r.classList.contains("sum")) out.push("",line); else out.push(line); });
+  return out.join("\n").replace(/\n{3,}/g,"\n\n").trim();
+}
+function oldCopy(s){ var a=document.createElement("textarea"); a.value=s; a.style.cssText="position:fixed;top:0;opacity:0"; document.body.appendChild(a);
+  a.select(); a.setSelectionRange(0,s.length); var ok=false; try{ ok=document.execCommand("copy"); }catch(e){} a.remove(); return ok; }
+function copy(b){ var s=listText(), end=function(ok){ b.textContent=ok?t().copied:t().noCopy; clearTimeout(b._t); b._t=setTimeout(function(){ b.textContent=t().copy; },2200); };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function(){ end(true); },function(){ end(oldCopy(s)); });
+  else end(oldCopy(s)); }
+
+/* ---------- wiring ---------- */
+var showPct=false;
+function pct(share){ var p=share*100; return (p<10?Math.round(p*10)/10:Math.round(p))+"%"; }
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button"), li=e.target.closest("#steps li"), id=b&&b.id;
+  if(id==="themeBtn") setTheme(isDark()?"light":"dark");
+  else if(id==="wakeBtn") toggleWake();
+  else if(id==="copyBtn") copy(b);
+  else if(id==="pctBtn"){ showPct=!showPct; write(KEY+"_pct",showPct); paint(); }
+  else if(id==="ingClear"){ clear("i"); paintTicks(); }
+  else if(id==="stepClear"){ clear("s"); paintTicks(); }
+  else if(b&&b.classList.contains("tm")) startTimer(b);
+  else if(li&&!String(getSelection())) toggle("s"+indexOf(li)); });
+document.addEventListener("change",function(e){ var id=e.target.getAttribute&&e.target.getAttribute("data-t"); if(id) toggle(id); });
+/* everything that is the same in every app; call it at the end of a render */
+function paint(){
+  var x=t(), set=function(id,s){ if($(id)) $(id).textContent=s; };
+  set("copyBtn",x.copy); set("ingClear",x.clear); set("stepClear",x.clear);
+  if($("pctBtn")){ put($("pctBtn"),'<span class="long">'+x.pct+'</span><span class="short">%</span>'); $("pctBtn").setAttribute("aria-label",x.pct); $("pctBtn").setAttribute("aria-pressed",showPct); $("ing").classList.toggle("showpct",showPct); }
+  if($("minus")){ $("minus").setAttribute("aria-label",x.less); $("plus").setAttribute("aria-label",x.more); }
+  if($("wakeBtn")){ $("wakeBtn").hidden=!("wakeLock" in navigator); $("wakeBtn").setAttribute("aria-label",x.wake); $("wakeBtn").title=x.wake; $("wakeBtn").setAttribute("aria-pressed",want); }
+  each(document.querySelectorAll(".seg [data-on],.lang [data-on]"),function(b){ b.setAttribute("aria-pressed",b.getAttribute("data-on")==="1"); });
+  document.body.classList.toggle("en",en());
+  paintTheme(); paintTicks(); paintTimers(true); ltrPage();
+  if(C.snap) write(KEY+"_batch",C.snap());
+}
+/* c: {key, lang(), title(), snap(), restore(d), oldKeys[]} */
+function init(c){ C=c; KEY=c.key;
+  var k=read(KEY+"_ticks"); if(k&&Date.now()-k.at<432e5) ticks=k.v||{};
+  timers=(read(KEY+"_timers")||[]).filter(function(x){ return x&&x.end>Date.now()-36e5; });
+  showPct=!!read(KEY+"_pct");
+  var th=null; try{ th=localStorage.getItem(KEY+"_theme"); }catch(e){} if(th==="dark"||th==="light") root.setAttribute("data-theme",th);
+  new MutationObserver(paintTheme).observe(root,{attributes:true,attributeFilter:["data-theme"]});
+  if(mq.addEventListener) mq.addEventListener("change",paintTheme);
+}
+/* puts back the last batch, draws, and keeps the numbers when the page is updated while it is open */
+function start(draw){
+  var ok=function(d){ return d&&d.scale>0&&isFinite(d.scale)&&d.unitW>0; }, d=read(KEY+"_batch");
+  if(ok(d)) C.restore(d);
+  draw();
+  (C.oldKeys||[]).forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+  var h=window.claude&&window.claude.hot;
+  if(h&&C.snap){ if(h.snapshot) h.snapshot(C.snap); if(h.ready) h.ready(function(d){ if(ok(d)){ C.restore(d); draw(); } }); }
+}
+return {init:init,start:start,paint:paint,put:put,tick:tick,clear:clear,pct:pct,steps:function(arr){ put($("steps"),stepsHtml(arr)); },
+  stepsHtml:stepsHtml,ltr:ltr,setScope:function(s){ scope=s; },setTheme:setTheme,isDark:isDark,
+  adopt:function(key,name){ var a=read(key)||[]; if(!a.length) return; a.forEach(function(x){ x.id=key+x.id; x.name=name; if(!timers.some(function(y){ return y.id===x.id; })) timers.push(x); }); write(key,[]); saveTimers(); paintTimers(true); },
+  giveBack:function(key){ var a=timers.filter(function(x){ return x.id.indexOf(key)===0; }); if(!a.length) return;
+    timers=timers.filter(function(x){ return a.indexOf(x)<0; }); a.forEach(function(x){ x.id=x.id.slice(key.length); }); write(key,a); saveTimers(); paintTimers(true); }};
+})();
+</script>
+
+<script>
+{
+/* ---------- base recipe, grams, scale 1 = one 9x13 in pan ----------
+   450 flour + 100 levain (50 flour / 50 water) = 500 g total flour.
+   350 + 50 = 400 g total water = 80% hydration. Dough = 925 g.
+   Of the 350 g water, 25 g is held back for the salt.               */
+const OZ=28.3495, G="גר'";
+const $=id=>document.getElementById(id);
+/* left-to-right isolate, so 23×33 and 20–28 keep their order in Hebrew */
+const L=s=>"\u2066"+s+"\u2069";
+const PANS={small:925, half:1850};
+/* kitchen °C: [bulk hours, pan-proof hours without a cold proof] */
+const TEMPS={20:[7.5,3.75],22:[6,3],24:[5,2.5],26:[4,2]};
+const F={20:68,22:72,24:75,26:79};
+const GRAIN=50;               /* whole grain: 10% of total flour, out of the 450 */
+
+let S={lang:"he",pan:"small",build:"night",temp:22,cold:true,flour:"white",scale:1,unitW:925};
+let focusedId=null;
+const OPTS={pan:["small","half"],build:["night","day"],temp:[20,22,24,26],cold:[true,false],flour:["white","whole","semola"]};
+const okLang=v=>v==="he"||v==="en";
+function take(d){ if(!d) return;
+  if(okLang(d.lang)) S.lang=d.lang;
+  for(const k in OPTS) if(OPTS[k].includes(d[k])) S[k]=d[k]; }
+try{ take(JSON.parse(localStorage.getItem("focaccia_prefs"))); }catch(e){}   /* choices saved by the first version */
+
+const isEn=()=>S.lang==="en";
+const panW=()=>isEn()?Math.round(PANS[S.pan]/OZ*4)/4:PANS[S.pan];
+S.unitW=panW(); S.scale=PANS[S.pan]/925;
+
+function BASE(){
+  const b={flour:S.flour==="white"?450:450-GRAIN};
+  if(S.flour!=="white") b.grain=GRAIN;
+  return Object.assign(b,{water:350,levain:100,oil:15,salt:10});
+}
+const TOT=925;
+const amt=k=>BASE()[k]*S.scale;
+const dough=()=>TOT*S.scale;
+const unitG=()=>isEn()?S.unitW*OZ:S.unitW;
+const pans=()=>Math.max(1,Math.round(dough()/unitG()));
+const actualG=()=>dough()/pans();
+function levain(){ const v=amt("levain"), r=S.build==="night"?[.11,.55,.55]:[.25,.5,.5]; return r.map(x=>x*v); }
+
+const unitWord=()=>isEn()?(pans()===1?"pan":"pans"):(pans()===1?"תבנית":"תבניות");
+Kit.init({key:"focaccia", lang:()=>S.lang, title:()=>T[S.lang].title+": "+pans()+" "+unitWord()+" × "+WU(actualG()),
+  snap:()=>Object.assign({},S), restore:d=>{ take(d); S.scale=d.scale; S.unitW=d.unitW; }, oldKeys:["focaccia_prefs"]});
+
+/* ---------- number display ---------- */
+function fmtG(n){ if(!isFinite(n)) return "0"; return String(n<25?Math.round(n*2)/2:Math.round(n)); }
+function fmtOz(g){ const v=g/OZ;
+  if(v>=3) return String(Math.round(v*4)/4);
+  if(v>=0.5) return String(Math.round(v*10)/10);
+  return String(Math.round(v*100)/100); }
+const W=g=>isEn()?fmtOz(g):fmtG(g);
+const WU=g=>W(g)+(isEn()?" oz":" "+G);
+const RU=(a,b)=>L(W(a)+"–"+W(b))+(isEn()?" oz":" "+G);
+function lbText(g){ const v=g/OZ, lb=Math.floor(v/16), rest=Math.round((v-lb*16)*10)/10;
+  return lb>0?lb+" lb "+rest+" oz":rest+" oz"; }
+function proof(){ const h=TEMPS[S.temp][1]; return S.cold?L((h+.75)+"–"+(h+1.5)):String(h); }
+
+/* ---------- text ---------- */
+const T={
+ he:{title:"פוקצ'ה",
+  sub:"פוקצ'ה במחמצת בלבד. לחצו על כל מספר כדי לשנות אותו, וכל השאר יתעדכן.",
+  lbl:{pan:"תבנית",build:"מחמצת",temp:"מטבח",cold:"מקרר",flour:"קמח"},
+  chip:{small:L("23×33")+' ס"מ',half:L("33×46")+' ס"מ',night:"לילה (1:5:5)",day:"אותו יום (1:2:2)",
+    "true":L("12–24")+" שעות","false":"בלי",white:"לבן",whole:"10% חיטה מלאה",semola:"10% סמולינה"},
+  ing:"מצרכים",method:"הכנה",notes:"הערות",
+  flourLbl:"סה״כ קמח, כולל המחמצת",dough:"משקל הבצק",count:"מספר תבניות",
+  foot:"משקל הבצק הוא סכום המצרכים, בלי השמן לתבנית, הסלמויה והציפוי. האחוזים הם מסך הקמח, כולל הקמח שבמחמצת.<br>שמירה במסך הבית: פתחו בספארי ← שיתוף ← הוספה למסך הבית."},
+ en:{title:"Focaccia",
+  sub:"All-sourdough focaccia. Tap any number to change it and the rest rescales.",
+  lbl:{pan:"Pan",build:"Levain",temp:"Kitchen",cold:"Fridge",flour:"Flour"},
+  chip:{small:"9 × 13 in",half:"Half-sheet 13 × 18",night:"Overnight (1:5:5)",day:"Same day (1:2:2)",
+    "true":"12–24 hours","false":"None",white:"White",whole:"10% whole wheat",semola:"10% semolina"},
+  ing:"Ingredients",method:"Method",notes:"Notes",
+  flourLbl:"Total flour, including the levain",dough:"Total dough",count:"Number of pans",
+  foot:"Total dough is the sum of the ingredients, without the pan oil, salamoia and topping. Percentages are of total flour, including the flour in the levain. Weigh the salt: kosher salts measure differently by spoon.<br>To keep this on your phone: open in Safari, tap Share, then Add to Home Screen."}
+};
+const NAMES={
+ flour:["קמח לחם חזק","Strong bread flour"], water:["מים","Water"], levain:["מחמצת בשיא","Ripe levain, at peak"],
+ oil:["שמן זית כתית מעולה, לבצק","Extra virgin olive oil, for the dough"], salt:["מלח ים דק","Fine sea salt"]
+};
+function nameOf(k){
+  if(k==="grain") return S.flour==="whole"?(isEn()?"Whole wheat flour":"קמח חיטה מלאה"):(isEn()?"Semolina rimacinata":"סמולינה רימצ'ינטה");
+  return NAMES[k][isEn()?1:0];
+}
+function noteFor(k){
+  const en=isEn(), p=Math.round(BASE()[k]/5)+"%", hb=WU(25*S.scale);
+  const x={flour:en?"12–14% protein":L("12–14%")+" חלבון",
+    water:en?hb+" of it held back for the salt":"מתוכם "+hb+" נשמרים למלח",
+    levain:en?"100% hydration":"100% הידרציה"}[k];
+  return p+(x?" · "+x:"")+(en?" · "+fmtG(amt(k))+" g":"");
+}
+
+function steps(){
+  const en=isEn(), s=S.scale, n=pans(), lv=levain(), t=TEMPS[S.temp], night=S.build==="night";
+  const flourTxt=S.flour==="white"?"<b>"+WU(amt("flour"))+(en?" flour":" קמח")+"</b>"
+    :"<b>"+WU(amt("flour"))+(en?" bread flour":" קמח לחם")+"</b>"+(en?" and ":" ו־")+"<b>"+WU(amt("grain"))+" "+(en?(S.flour==="whole"?"whole wheat":"semolina"):(S.flour==="whole"?"חיטה מלאה":"סמולינה"))+"</b>";
+  const split=n>1;
+  if(en){
+    const a=[
+     "<b>Build the levain:</b> mix "+WU(lv[0])+" mature starter, "+WU(lv[1])+" bread flour and "+WU(lv[2])+" water. Leave it about <b>"+(night?"8–10":"5–6")+" hours at 72°F</b> and use it at its peak: domed, airy and sweet-smelling, not collapsed and sharp.",
+     "<b>Fermentolyse:</b> whisk <b>"+WU(amt("levain"))+" levain</b> into <b>"+WU(325*s)+" water</b> at 75–79°F, add "+flourTxt+" and mix just until no dry spots remain. Cover and rest <b>30–45 minutes</b>.",
+     "Sprinkle over <b>"+WU(amt("salt"))+" salt</b>, add the <b>"+WU(25*s)+" held-back water</b> and mix until absorbed: 3–4 minutes on medium-low, or by hand with pinching and scooping. Slowly work in <b>"+WU(amt("oil"))+" olive oil</b> until the dough is smooth and glossy.",
+     "<b>Bulk rise:</b> move to a lightly oiled straight-sided container and give it <b>4 sets of coil folds</b>, 30 minutes apart. Then leave it alone until it has risen <b>50–75%</b>, with bubbles at the edges and a jiggle as one piece. At "+F[S.temp]+"°F that is about <b>"+t[0]+" hours in all</b>."+(S.cold?" Don't chill it early: under-risen dough comes out of the fridge under-risen.":"")];
+    if(S.cold) a.push("<b>Cold proof:</b> seal airtight and refrigerate at 38–39°F for <b>12–24 hours</b>, in the tub or already stretched in the covered, oiled pan.");
+    a.push(
+     (split?"Divide into <b>"+n+" pieces of "+WU(actualG())+"</b>. ":"")+"Coat "+(split?"the pans":"the pan")+" with <b>"+RU(15*s,20*s)+" olive oil</b>"+(split?" in total":"")+", turn the dough in, rest 20 minutes, then stretch gently toward the corners. Cover loosely and proof until doubled, billowy and jiggly: about <b>"+proof()+" hours</b> at "+F[S.temp]+"°F."+(S.cold?" Let it warm through fully; baked chilly, the center turns dense and gummy.":""),
+     "Heat the oven to <b>450°F</b> with a rack or steel in the lower third (425°F for a dark pan, 420°F convection).",
+     "<b>Salamoia:</b> whisk <b>"+WU(30*s)+" water</b>, <b>"+WU(20*s)+" olive oil</b> and <b>"+WU(4*s)+" fine salt</b> until milky. Pour some on, dimple right down to the pan, and drizzle the rest into the wells. Scatter flaky salt and oiled rosemary and rest <b>10–15 minutes</b>.",
+     "Bake <b>20–28 minutes</b>, until deep golden and blistered and <b>205–210°F</b> inside.",
+     "Rest 5 minutes in the pan, then at least <b>20 minutes on a rack</b> before slicing.");
+    return a;
+  }
+  const h=[
+   "<b>מחמצת:</b> מערבבים "+WU(lv[0])+" מחמצת בוגרת, "+WU(lv[1])+" קמח לחם ו־"+WU(lv[2])+" מים. משאירים כ־<b>"+L(night?"8–10":"5–6")+" שעות ב־22°</b> ומשתמשים בה בשיא: כיפה מעוגלת, מלאת אוויר וריח מתוק, לפני שהיא צונחת ומחמיצה.",
+   "<b>פרמנטוליזה:</b> טורפים <b>"+WU(amt("levain"))+" מחמצת</b> לתוך <b>"+WU(325*s)+" מים</b> ב־"+L("24–26°")+", מוסיפים "+flourTxt+" ומערבבים רק עד שאין קמח יבש. מכסים ל־<b>"+L("30–45")+" דק'</b>.",
+   "מפזרים <b>"+WU(amt("salt"))+" מלח</b>, מוסיפים את <b>"+WU(25*s)+" המים ששמרנו</b> ומערבבים עד שהכול נספג: "+L("3–4")+" דק' במיקסר במהירות נמוכה־בינונית, או ביד בצביטות וקיפולים. מוסיפים לאט <b>"+WU(amt("oil"))+" שמן זית</b> עד שהבצק חלק ומבריק.",
+   "<b>התפחה ראשונה:</b> מעבירים לקופסה ישרת דפנות משומנת קלות ועושים <b>4 סטים של קיפולי קויל</b>, אחד כל חצי שעה. אחר כך לא נוגעים עד שהנפח גדל ב־<b>"+L("50–75%")+"</b>, יש בועות בשוליים והבצק רוטט כגוש אחד. ב־"+S.temp+"° זה כ־<b>"+t[0]+" שעות בסך הכול</b>."+(S.cold?" לא ממהרים למקרר: בצק שלא תפח מספיק ייצא ממנו לא תפוח מספיק.":"")];
+  if(S.cold) h.push("<b>התפחה קרה:</b> סוגרים אטום ומכניסים למקרר ב־"+L("3–4°")+" ל־<b>"+L("12–24")+" שעות</b>, בקופסה או כבר מתוח בתבנית משומנת ומכוסה.");
+  h.push(
+   (split?"מחלקים ל־<b>"+n+" חתיכות של "+WU(actualG())+"</b>. ":"")+"משמנים את "+(split?"התבניות":"התבנית")+" ב־<b>"+RU(15*s,20*s)+" שמן זית</b>"+(split?" בסך הכול":"")+", הופכים לתוכה את הבצק, מניחים 20 דק' ומותחים בעדינות לכיוון הפינות. מכסים ברפיון ומתפיחים עד שהבצק מכפיל את עצמו, תפוח ורוטט: כ־<b>"+proof()+" שעות</b> ב־"+S.temp+"°."+(S.cold?" הבצק צריך להתחמם עד הסוף; אם אופים אותו קר, המרכז יוצא דחוס ודביק.":""),
+   "מחממים את התנור ל־<b>230°</b>, עם רשת או משטח פלדה בשליש התחתון (220° לתבנית כהה, 215° בטורבו).",
+   "<b>סלמויה:</b> טורפים <b>"+WU(30*s)+" מים</b>, <b>"+WU(20*s)+" שמן זית</b> ו־<b>"+WU(4*s)+" מלח דק</b> עד שהתערובת חלבית. יוצקים חלק, לוחצים גומות עמוקות עד תחתית התבנית ומזלפים את השאר לתוכן. מפזרים מלח גס בפתיתים ורוזמרין משומן, ומניחים <b>"+L("10–15")+" דק'</b>.",
+   "אופים <b>"+L("20–28")+" דק'</b>, עד שהפוקצ'ה זהובה עמוקה עם בועות, ו־<b>"+L("96–99°")+"</b> בפנים.",
+   "מניחים 5 דק' בתבנית, ואז לפחות <b>20 דק' על רשת</b> לפני שחותכים.");
+  return h.map(x=>split?x.replace("הופכים לתוכה","הופכים לתוכן"):x);
+}
+
+function notes(){
+  const s=S.scale, a=[];
+  if(isEn()){
+    if(S.flour!=="white") a.push("<b>Whole grain:</b> it gives deeper flavor and a more golden crust. Keep an extra "+RU(10*s,15*s)+" water at hand and add it if the dough feels stiff during the folds.");
+    if(S.cold) a.push("<b>How long in the fridge:</b> 12–18 hours gives balanced tang and strong gluten; 24–36 hours is clearly tangy. Past 36–48 hours the acid relaxes the gluten and the rise in the oven softens.",
+      "<b>Over-proofed?</b> If the dough went slack after 48+ hours, pour it gently into the oiled pan, warm it only 60–90 minutes, dimple lightly and bake.");
+    a.push("<b>Read the dough, not the clock:</b> the times follow the kitchen temperature you picked, and are estimates."+(S.cold?" The pan proof includes 45–90 minutes for the dough to lose its chill.":""),
+      "<b>Honey (optional):</b> "+WU(2.5*s)+" (0.5%) gives slightly softer browning and a subtler tang.",
+      "<b>Levain:</b> the build makes "+(S.build==="night"?"21%":"25%")+" more than the dough needs, so you can scrape out the exact weight and keep the rest going.");
+    return a;
+  }
+  if(S.flour!=="white") a.push("<b>קמח מלא או סמולינה:</b> נותן טעם עמוק יותר וקרום זהוב יותר. שומרים בצד עוד "+RU(10*s,15*s)+" מים ומוסיפים אם הבצק מרגיש נוקשה בקיפולים.");
+  if(S.cold) a.push("<b>כמה זמן במקרר:</b> "+L("12–18")+" שעות נותנות חמיצות מאוזנת וגלוטן חזק; "+L("24–36")+" שעות נותנות חמיצות מורגשת. מעבר ל־"+L("36–48")+" שעות החומציות מרפה את הגלוטן והתפיחה בתנור נחלשת.",
+    "<b>תפח יותר מדי?</b> אם הבצק התרפה אחרי 48 שעות ומעלה, שופכים אותו בעדינות לתבנית המשומנת, מחממים רק "+L("60–90")+" דק', לוחצים גומות בעדינות ואופים.");
+  a.push("<b>מסתכלים על הבצק, לא על השעון:</b> הזמנים מחושבים לפי חום המטבח שבחרתם, והם הערכה."+(S.cold?" ההתפחה בתבנית כוללת "+L("45–90")+" דק' שבהן הבצק מתחמם אחרי המקרר.":""),
+    "<b>דבש (לא חובה):</b> "+WU(2.5*s)+" (0.5%) נותנים השחמה מעט רכה יותר וחמיצות עדינה יותר.",
+    "<b>מחמצת:</b> הכמות מחושבת עם "+(S.build==="night"?"21%":"25%")+" עודף, כדי שאפשר יהיה לשקול בדיוק ולהמשיך להאכיל את מה שנשאר.");
+  return a;
+}
+
+/* ---------- controls ---------- */
+const langSeg=$("langSeg"), rowsEl=$("rows");
+$("controls").innerHTML=Object.keys(OPTS).map(k=>'<div class="seg-row"><span class="seg-lbl" id="lbl_'+k+'"></span><div class="seg'+(k==="temp"?" nums":"")+'" id="seg_'+k+'" role="group" aria-labelledby="lbl_'+k+'">'+
+  OPTS[k].map(v=>'<button data-v="'+v+'"></button>').join("")+'</div></div>').join("");
+Object.keys(OPTS).forEach(k=>[...$("seg_"+k).children].forEach((b,i)=>{ b.onclick=()=>{
+  const v=OPTS[k][i]; if(S[k]===v) return;
+  const n=pans(); S[k]=v;
+  if(k==="pan"){ S.unitW=panW(); S.scale=n*PANS[v]/TOT; }
+  Kit.clear(); focusedId=null; if(k==="flour") buildRows(); render(); }; }));
+[...langSeg.children].forEach(b=>{ b.onclick=()=>{
+  const v=b.dataset.v; if(v===S.lang) return;
+  const g=unitG(), std=Math.abs(g-PANS[S.pan])<8; S.lang=v;
+  S.unitW=std?panW():(isEn()?Math.round(g/OZ*4)/4:Math.round(g));
+  focusedId=null; buildRows(); render(); }; });
+
+function num(t){ const v=parseFloat(String(t).replace(",",".")); return isFinite(v)?v:NaN; }
+function bind(id,onVal){
+  const el=$(id);
+  el.addEventListener("focus",()=>{ focusedId=id; el.select(); });
+  el.addEventListener("blur",()=>{ focusedId=null; render(); });
+  el.addEventListener("input",()=>{ onVal(el.value); render(); });
+}
+function set(id,val){ if(focusedId!==id) $(id).value=val; }
+function buildRows(){
+  rowsEl.innerHTML=Object.keys(BASE()).map(k=>'<div class="row">'+Kit.tick("i"+k,nameOf(k),'<small id="n_'+k+'"></small>')+'<span class="pct" id="p_'+k+'"></span>'+
+    '<input class="inp" id="i_'+k+'" inputmode="decimal" aria-label="'+nameOf(k)+'"><span class="unit">'+(isEn()?"oz":G)+'</span></div>').join("");
+  Object.keys(BASE()).forEach(k=>bind("i_"+k,t=>{ const v=num(t); if(v>0) S.scale=(isEn()?v*OZ:v)/BASE()[k]; }));
+}
+bind("doughInput",t=>{ const v=num(t); if(v>0) S.scale=(isEn()?v*OZ:v)/TOT; });
+const setCount=c=>{ if(c>0) S.scale=c*unitG()/TOT; };
+bind("countTop",t=>setCount(parseInt(t,10)));
+$("minus").onclick=()=>{ focusedId=null; setCount(Math.max(1,pans()-1)); render(); };
+$("plus").onclick=()=>{ focusedId=null; setCount(pans()+1); render(); };
+bind("unitTop",t=>{ const w=num(t); if(w>0){ const c=pans(); S.unitW=w; S.scale=c*unitG()/TOT; } });
+
+/* English shows ounces, so its fixed rows also give grams */
+const gr=(...g)=>isEn()?(g.map(fmtG).join("–")+" g"):"";
+const nt=(a,...g)=>[a,gr(...g)].filter(Boolean).join(" · ");
+const ro=(id,name,small,val,unit)=>'<div class="row">'+Kit.tick("i"+id,name,small?"<small>"+small+"</small>":"")+
+  (val?'<span class="inp">'+val+'</span><span class="unit">'+unit+"</span>":"")+"</div>";
+
+function render(){
+  const t=T[S.lang], en=isEn(), u=en?"oz":G, s=S.scale;
+  document.documentElement.lang=S.lang;
+  document.documentElement.dir=en?"ltr":"rtl";
+  [...langSeg.children].forEach(b=>{ const on=b.dataset.v===S.lang; b.dataset.on=on?"1":"0"; b.setAttribute("aria-pressed",on); });
+  Object.keys(OPTS).forEach(k=>{
+    $("lbl_"+k).textContent=t.lbl[k];
+    [...$("seg_"+k).children].forEach((b,i)=>{ const v=OPTS[k][i], on=S[k]===v;
+      b.textContent=k==="temp"?(en?F[v]+"°F":v+"°"):t.chip[v]; b.dataset.on=on?"1":"0"; b.setAttribute("aria-pressed",on); }); });
+
+  $("h1").textContent=t.title; $("sub").textContent=t.sub;
+  $("ingHead").textContent=t.ing;
+  $("methodHead").textContent=t.method; $("notesHead").textContent=t.notes; $("foot").innerHTML=t.foot;
+  $("unitTopUnit").textContent=u; $("doughUnit").textContent=u;
+  $("topUnit").textContent=unitWord();
+  $("doughLabel").textContent=t.dough; $("countLbl").textContent=t.count;
+  $("flourLbl").textContent=t.flourLbl; $("flourNum").textContent=WU(500*s);
+
+  Object.keys(BASE()).forEach(k=>{ set("i_"+k,W(amt(k))); $("n_"+k).textContent=noteFor(k); });
+  set("doughInput",W(dough())); set("countTop",String(pans())); set("unitTop",String(S.unitW));
+  const diff=Math.abs(actualG()-unitG())>4;
+  $("unitTopLbl").textContent=(en?"Dough per pan":"בצק לתבנית")+(diff?(en?" — actually ":" — בפועל ")+WU(actualG()):"");
+  $("doughNote").textContent=(en?lbText(dough())+" · ":"")+(en?"80% hydration":"80% הידרציה");
+  const di=$("unitTop"), ci=$("countTop");
+  di.style.width=Math.max(3,di.value.length+.4)+"ch"; ci.style.width=Math.max(2,ci.value.length+.6)+"ch";
+
+  const lv=levain(), night=S.build==="night";
+  Kit.put($("levainRows"),'<div class="sub-head">'+(en?"Levain build ("+(night?"1:5:5) — 8–10":"1:2:2) — 5–6")+" hours ahead"
+      :"הכנת המחמצת ("+(night?"1:5:5":"1:2:2")+") — "+L(night?"8–10":"5–6")+" שעות לפני")+"</div>"+
+    ro("lstart",en?"Mature starter":"מחמצת בוגרת",gr(lv[0]),W(lv[0]),u)+ro("lflour",en?"Bread flour":"קמח לחם",gr(lv[1]),W(lv[1]),u)+ro("lwater",en?"Water":"מים",gr(lv[2]),W(lv[2]),u));
+  Kit.put($("topRows"),'<div class="sub-head">'+(en?"Pan, salamoia and topping":"לתבנית, לסלמויה ולציפוי")+"</div>"+
+    ro("panoil",en?"Olive oil":"שמן זית",nt(en?"for the pan":"לשימון התבנית",15*s,20*s),L(W(15*s)+"–"+W(20*s)),u)+
+    ro("twater",en?"Water":"מים",nt(en?"salamoia":"לסלמויה",30*s),W(30*s),u)+
+    ro("toil",en?"Olive oil":"שמן זית",nt(en?"salamoia":"לסלמויה",20*s),W(20*s),u)+
+    ro("tsalt",en?"Fine sea salt":"מלח ים דק",nt(en?"salamoia":"לסלמויה",4*s),W(4*s),u)+
+    ro("tflaky",en?"Flaky sea salt and rosemary":"מלח ים בפתיתים ורוזמרין",en?"toss the rosemary in a little olive oil":"את הרוזמרין מערבבים במעט שמן זית","",""));
+  Kit.steps(steps());
+  $("notesBody").innerHTML=notes().map(x=>"<p>"+x+"</p>").join("");
+
+  $("minus").disabled=pans()<=1;
+  $("tags").textContent=Kit.ltr(en?"80% hydration · 450°F · 20–28 min":"80% הידרציה · 230° · 20–28 דק'");
+  Object.keys(BASE()).forEach(k=>{ $("p_"+k).textContent=Kit.pct(BASE()[k]/500); }); $("p_dough").textContent=Kit.pct(TOT/500);
+  Kit.paint();
+}
+
+Kit.start(()=>{ buildRows(); render(); });
+}
+</script>
+</body>
+</html>
