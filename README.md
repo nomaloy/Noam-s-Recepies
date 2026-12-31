@@ -23,5 +23,6 @@
 | `index.html` | האפליקציה כולה: כל המתכונים, העיצוב והקוד |
 | `manifest.webmanifest` | שם, צבעים ואייקונים להתקנה כאפליקציה |
 | `apple-touch-icon.png` | אייקון למסך הבית באייפון |
-| `icon-192.png`, `icon-512.png`, `icon-512-maskable.png` | אייקונים לאנדרואיד ולדפדפנים |
+| `icon-192.png`, `icon-512.png` | אייקונים לאנדרואיד ולדפדפנים |
+| `sourdough/`, `ciabatta/`, `sufganiyot/` | אפליקציות נפרדות, כל אחת עם כתובת, שם ואייקון משלה |
 | `.nojekyll` | אומר ל־GitHub Pages להגיש את הקבצים כמו שהם |
